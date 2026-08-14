@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DispatchLog Pro - Enterprise Support Call Tracker</title>
+  <meta name="description"
+    content="Commercial-grade support call transcription, AI summarization, and analytics dashboard.">
+  <link rel="stylesheet" href="support-call-log.css">
+</head>
+
+<body>
+
+  <!-- Landing Page -->
+  <div id="landing-page" class="landing-page">
+    <div class="landing-content">
+      <div class="landing-title">DispatchLog Pro</div>
+      <div class="landing-subtitle">Commercial-grade support call transcription, AI summarization, and analytics
+        dashboard.</div>
+      <button class="btn btn-primary" id="btn-enter-app"
+        style="font-size: 16px; padding: 14px 32px; border-radius: 12px; box-shadow: 0 10px 20px -10px var(--color-brand);">
+        Launch Dashboard
+      </button>
+    </div>
+  </div>
+
+  <div class="app-container" id="app-container" style="display: none;">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand-section">
+        <div class="brand-logo">D</div>
+        <div class="brand-name">
+          <h1>DispatchLog Pro</h1>
+          <span class="brand-tag">Enterprise Portal</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <div class="nav-item active" data-view="dashboard">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M19,5V7H15V5H19M9,5V11H5V5H9M19,13V19H15V13H19M9,17V19H5V17H9M21,3H13V9H21V3M11,3H3V13H11V3M21,11H13V21H21V11M11,15H3V21H11V15Z" />
+          </svg>
+          <span>Dashboard</span>
+        </div>
+        <div class="nav-item" data-view="log">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8Z" />
+          </svg>
+          <span>Log a Call</span>
+        </div>
+        <div class="nav-item" data-view="history">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M13,3A9,9 0 0,0 4,12H1L4.89,15.89L4.9,16L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,20 10.5,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3M12,8V13L16.28,15.54L17,14.33L13.5,12.25V8H12Z" />
+          </svg>
+          <span>History Archive</span>
+        </div>
+        <div class="nav-item" data-view="settings">
+          <svg viewBox="0 0 24 24">
+            <path
+              d="M12,15.5A3.5,3.5 0 0,1 8.5,12A3.5,3.5 0 0,1 12,8.5A3.5,3.5 0 0,1 15.5,12A3.5,3.5 0 0,1 12,15.5M19.43,12.97C19.47,12.65 19.5,12.33 19.5,12C19.5,11.67 19.47,11.34 19.43,11L21.54,9.37C21.73,9.22 21.78,8.95 21.66,8.73L19.66,5.27C19.54,5.05 19.27,4.96 19.05,5.05L16.56,6.05C16.04,5.66 15.47,5.34 14.86,5.08L14.47,2.42C14.43,2.18 14.22,2 13.97,2H9.97C9.72,2 9.51,2.18 9.47,2.42L9.08,5.08C8.47,5.34 7.9,5.66 7.38,6.05L4.89,5.05C4.67,4.96 4.4,5.05 4.27,5.27L2.27,8.73C2.15,8.95 2.2,9.22 2.39,9.37L4.5,11C4.46,11.34 4.43,11.67 4.43,12C4.43,12.33 4.46,12.65 4.5,12.97L2.39,14.63C2.19,14.78 2.14,15.05 2.27,15.27L4.27,18.73C4.4,18.95 4.67,19.04 4.89,18.95L7.38,17.95C7.9,18.34 8.47,18.66 9.08,18.92L9.47,21.58C9.51,21.82 9.72,22 9.97,22H13.97C14.22,22 14.43,21.82 14.47,21.58L14.86,18.92C15.47,18.66 16.04,18.34 16.56,17.95L19.05,18.95C19.27,19.04 19.54,18.95 19.66,18.73L21.66,15.27C21.78,15.05 21.73,14.78 21.54,14.63L19.43,12.97Z" />
+          </svg>
+          <span>Settings</span>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-badge-container">
+          <div class="status-dot" id="system-status-dot"></div>
+          <span id="system-status-text">Production Storage Ready</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Viewport -->
+    <main class="main-viewport">
+
+      <!-- Top Action Header -->
+      <header class="top-header">
+        <h2 id="view-title">Dashboard Overview</h2>
+        <div class="top-actions">
+          <span id="demo-badge" class="tag"
+            style="background-color: var(--color-warning-bg); color: var(--color-warning); border: 1px solid var(--color-warning-border); display:none;">Demo
+            Simulation Active</span>
+          <button class="btn btn-secondary" id="global-export-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" style="fill:currentColor; margin-right:4px;">
+              <path
+                d="M14,2L20,8V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V4A2,2 0 0,1 6,2H14M18,20V9H13V4H6V20H18M12,11L16,15H13V18H11V15H8L12,11Z" />
+            </svg>
+            Export CSV
+          </button>
+        </div>
+      </header>
+
+      <!-- Context Alerts -->
+      <div id="api-warning-banner" class="banner warning" style="display:none;">
+        <span>⚠️ Anthropic API key is not configured. Running in <strong>Demo Simulation Mode</strong> (summarization
+          will be simulated locally).</span>
+        <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 11px;"
+          onclick="switchView('settings')">Configure Key</button>
+      </div>
+      <div id="storage-sandbox-banner" class="banner info" style="display:none;">
+        <span>ℹ️ Storage container wrapper `window.storage` was not detected. Local Sandbox Storage (`localStorage`) is
+          active.</span>
+        <button class="btn btn-secondary" style="padding: 4px 10px; font-size: 11px;"
+          onclick="this.parentElement.remove()">Dismiss</button>
+      </div>
+
+      <!-- View: Dashboard -->
+      <section id="view-dashboard" class="view-content active">
+        <!-- Metric Cards -->
+        <div class="metrics-grid">
+          <div class="metric-card primary">
+            <span class="metric-label">Total Support Calls</span>
+            <span class="metric-value" id="m-total-calls">0</span>
+            <span class="metric-subtext" id="m-total-subtext">0 logged today</span>
+          </div>
+          <div class="metric-card success">
+            <span class="metric-label">Resolution Rate</span>
+            <span class="metric-value" id="m-resolution-rate">0%</span>
+            <span class="metric-subtext" id="m-resolved-count">0 resolved total</span>
+          </div>
+          <div class="metric-card warning">
+            <span class="metric-label">Open Tickets</span>
+            <span class="metric-value" id="m-open-tickets">0</span>
+            <span class="metric-subtext" id="m-high-priority-count">0 high priority</span>
+          </div>
+          <div class="metric-card danger">
+            <span class="metric-label">Avg. Interaction Time</span>
+            <span class="metric-value" id="m-avg-time">--</span>
+            <span class="metric-subtext">Minutes per call</span>
+          </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="dashboard-charts">
+          <div class="chart-panel">
+            <div class="chart-header">
+              <h3 class="chart-title">Call Volume Trend (Last 7 Days)</h3>
+            </div>
+            <div class="chart-container" id="trend-chart-container">
+              <!-- SVG Chart will be injected here -->
+            </div>
+          </div>
+
+          <div class="chart-panel">
+            <div class="chart-header">
+              <h3 class="chart-title">Category Distribution</h3>
+            </div>
+            <div class="chart-container" id="category-chart-container">
+              <!-- SVG Donut/Bar Chart will be injected here -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Log Call -->
+      <section id="view-log" class="view-content">
+        <div class="panel-layout">
+          <!-- Form Details -->
+          <div class="form-panel">
+            <div class="form-group">
+              <label for="caller-name">Caller Name</label>
+              <input type="text" id="caller-name" placeholder="e.g. Maria T., Customer Account 451" />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="call-category">Category Classification</label>
+                <select id="call-category">
+                  <option value="technical">🔧 Technical Support</option>
+                  <option value="billing">💰 Billing & Invoices</option>
+                  <option value="account">👤 Account Management</option>
+                  <option value="inquiry">📞 General Inquiry</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="call-priority">SLA Priority</label>
+                <select id="call-priority">
+                  <option value="low">🟢 Low Priority</option>
+                  <option value="medium" selected>🟡 Medium Priority</option>
+                  <option value="high">🔴 High Priority (Immediate Action)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Capture Options -->
+            <div class="form-group">
+              <label>Transcription Capture Method</label>
+
+              <!-- Live voice transcription -->
+              <div class="voice-recorder-widget" id="voice-widget">
+                <span id="voice-status-lbl" style="font-size: 13px; font-weight: 500;">Live Microphone Capture</span>
+                <div class="waveform-visualizer">
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                  <div class="waveform-bar"></div>
+                </div>
+                <button class="btn btn-primary" id="btn-toggle-mic">Start Recording</button>
+
+                <div class="live-transcript-box" id="live-speech-box" style="display:none;">
+                  <span id="live-speech-final"></span><span class="interim" id="live-speech-interim"></span>
+                </div>
+              </div>
+
+              <!-- Upload drag drop -->
+              <div class="file-dropzone" id="audio-dropzone">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                </svg>
+                <p>Drag and drop recording audio files here (MP3, WAV, M4A)</p>
+                <p style="font-size:11px; margin-top:4px; color: var(--text-dark);">Or <strong>browse files</strong> to
+                  simulate translation analysis</p>
+                <input type="file" id="audio-file-input" style="display:none;" accept="audio/*">
+              </div>
+            </div>
+          </div>
+
+          <!-- Transcript Preview and AI summarize -->
+          <div class="form-panel">
+            <div class="form-group">
+              <label for="transcript-editor">Active Transcript Feed</label>
+              <textarea id="transcript-editor"
+                placeholder="A transcription feed will populate here during live recording or files analysis. You can also paste transcripts directly in this field to process them manually."
+                style="min-height: 280px; font-size: 13.5px; line-height: 1.5;"></textarea>
+            </div>
+
+            <div style="display: flex; gap: 12px; justify-content: flex-end;">
+              <button class="btn btn-secondary" id="btn-clear-capture">Clear Forms</button>
+              <button class="btn btn-primary" id="btn-run-ai">
+                <svg width="14" height="14" viewBox="0 0 24 24" style="fill:currentColor; margin-right:4px;">
+                  <path
+                    d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4M12,6A6,6 0 0,0 6,12A6,6 0 0,0 12,18A6,6 0 0,0 18,12A6,6 0 0,0 12,6M12,8A4,4 0 0,1 16,12A4,4 0 0,1 12,16A4,4 0 0,1 8,12A4,4 0 0,1 12,8Z" />
+                </svg>
+                AI Summarize & Save
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: History -->
+      <section id="view-history" class="view-content">
+        <div class="history-viewport">
+          <!-- Ticket Index List -->
+          <div class="history-list-pane">
+            <div class="search-filter-section">
+              <input type="text" id="history-search" placeholder="Search by name, key issue, or keyword..." />
+              <div class="filter-row">
+                <select id="filter-status" style="padding: 8px 12px; font-size:12px;">
+                  <option value="all">All Statuses</option>
+                  <option value="open">🟢 Open Tickets</option>
+                  <option value="resolved">🔵 Resolved Tickets</option>
+                </select>
+                <select id="filter-priority" style="padding: 8px 12px; font-size:12px;">
+                  <option value="all">All Priorities</option>
+                  <option value="high">🔴 High</option>
+                  <option value="medium">🟡 Medium</option>
+                  <option value="low">🟢 Low</option>
+                </select>
+              </div>
+            </div>
+            <div class="tickets-container" id="tickets-list">
+              <!-- Ticket cards loaded dynamically -->
+            </div>
+          </div>
+
+          <!-- Details Panel -->
+          <div class="history-detail-pane" id="ticket-detail-view">
+            <!-- Loaded dynamically or empty state -->
+            <div class="detail-empty">
+              <svg fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <p>Select a ticket record from the archive to view detailed summary, transcript data, resolution status,
+                and editable fields.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- View: Settings -->
+      <section id="view-settings" class="view-content">
+        <div class="settings-container">
+
+          <div class="settings-card">
+            <h3>Anthropic API Configuration</h3>
+            <div class="form-group">
+              <label for="settings-api-key">Claude API Key</label>
+              <div style="display:flex; gap:8px;">
+                <input type="password" id="settings-api-key" placeholder="sk-ant-..." style="flex-grow:1;" />
+                <button class="btn btn-secondary" id="btn-toggle-key-visibility">Show</button>
+              </div>
+              <p style="font-size:11.5px; color: var(--text-dark); margin-top: 6px;">Your API key is securely saved
+                locally in your browser storage and never sent elsewhere.</p>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="settings-api-model">Claude Model Option</label>
+                <select id="settings-api-model">
+                  <option value="claude-3-5-sonnet-20240620" selected>Claude 3.5 Sonnet (Recommended)</option>
+                  <option value="claude-3-5-haiku-20241022">Claude 3.5 Haiku (Fast & Light)</option>
+                  <option value="claude-3-opus-20240229">Claude 3 Opus (High Capability)</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="settings-api-endpoint">Custom API Endpoint Gateway (Optional)</label>
+                <input type="text" id="settings-api-endpoint" placeholder="https://api.anthropic.com/v1/messages" />
+              </div>
+            </div>
+
+            <div class="switch-group">
+              <div class="switch-label-area">
+                <span style="font-size:13.5px; font-weight:550;">Demo Simulation Override</span>
+                <span class="switch-desc">Simulate summaries offline instead of using Claude API tokens (great for
+                  presentations)</span>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="settings-demo-mode" checked>
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div style="margin-top:20px; display:flex; gap:12px;">
+              <button class="btn btn-secondary" id="btn-test-connection">Test API Handshake</button>
+              <button class="btn btn-primary" id="btn-save-settings">Save API Configuration</button>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h3>System & Local Database Diagnostics</h3>
+            <p style="font-size:13.5px; color: var(--text-muted); margin-bottom:16px;">Monitor diagnostics and perform
+              workspace system actions below.</p>
+
+            <div class="switch-group">
+              <div class="switch-label-area">
+                <span style="font-size:13.5px; font-weight:550;">Backend Programming Languages</span>
+                <span class="switch-desc">Python is supported as a backend programming language for API services,
+                  automation, and data processing workflows.</span>
+              </div>
+            </div>
+
+            <div class="switch-group">
+              <div class="switch-label-area">
+                <span style="font-size:13.5px; font-weight:550;">Storage Engine Platform</span>
+                <span class="switch-desc" id="lbl-active-storage">Active Engine: Local Sandbox Storage</span>
+              </div>
+            </div>
+
+            <div style="margin-top:20px; display:flex; gap:12px;">
+              <button class="btn btn-secondary" id="btn-inject-demo-data">Pre-populate Demo Dataset</button>
+              <button class="btn btn-danger" id="btn-clear-db">Purge Storage Database</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Alert Toast Notification -->
+  <div class="alert-toast" id="toast-notification">
+    <div class="status-dot" id="toast-dot" style="width:10px; height:10px;"></div>
+    <span id="toast-message" style="font-size:13.5px; font-weight:500;">Configuration Updated Successfully</span>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal-backdrop" id="delete-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Delete Support Record</h3>
+        <button class="btn btn-secondary" style="padding:4px; border:none; background:transparent;"
+          onclick="closeDeleteModal()">&times;</button>
+      </div>
+      <p style="font-size:14px; color: var(--text-muted); line-height:1.5;">Are you sure you want to permanently delete
+        this support call log? This will remove the summary records and transcription from database registers forever.
+      </p>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="closeDeleteModal()">Cancel</button>
+        <button class="btn btn-danger" id="btn-confirm-delete">Permanently Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="support-call-log.js"></script>
+
+</body>
+
+</html>
